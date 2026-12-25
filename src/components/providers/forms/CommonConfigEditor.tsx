@@ -12,6 +12,7 @@ const QUICK_TOGGLES = [
   "hideAttribution",
   "disableAutoUpgrade",
   "disableAutoModeServer",
+  "effortMax",
 ] as const;
 
 interface CommonConfigEditorProps {
@@ -96,12 +97,14 @@ export function CommonConfigEditor({
         disableAutoModeServer:
           config?.env?.[CLAUDE_AUTO_MODE_SERVER_ENV] === "0" ||
           config?.env?.[CLAUDE_AUTO_MODE_SERVER_ENV] === 0,
+        effortMax: config?.env?.CLAUDE_CODE_EFFORT_LEVEL === "max",
       };
     } catch {
       return {
         hideAttribution: false,
         disableAutoUpgrade: false,
         disableAutoModeServer: false,
+        effortMax: false,
       };
     }
   }, [localValue]);
@@ -134,6 +137,15 @@ export function CommonConfigEditor({
               config.env[CLAUDE_AUTO_MODE_SERVER_ENV] = "0";
             } else {
               delete config.env[CLAUDE_AUTO_MODE_SERVER_ENV];
+              if (Object.keys(config.env).length === 0) delete config.env;
+            }
+            break;
+          case "effortMax":
+            if (!config.env) config.env = {};
+            if (checked) {
+              config.env.CLAUDE_CODE_EFFORT_LEVEL = "max";
+            } else {
+              delete config.env.CLAUDE_CODE_EFFORT_LEVEL;
               if (Object.keys(config.env).length === 0) delete config.env;
             }
             break;
@@ -200,6 +212,11 @@ export function CommonConfigEditor({
           </span>
         ))}
       </div>
+      {toggleStates.effortMax && (
+        <p className="text-xs text-warning-text">
+          {t("claudeConfig.effortMaxWarning")}
+        </p>
+      )}
       <JsonEditor
         id="settingsConfig"
         value={localValue}

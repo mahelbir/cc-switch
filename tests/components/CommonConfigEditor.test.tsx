@@ -140,6 +140,47 @@ describe("CommonConfigEditor auto mode server toggle", () => {
   });
 });
 
+describe("CommonConfigEditor max effort toggle", () => {
+  const effortMaxCheckbox = () =>
+    screen.getByRole("checkbox", { name: "claudeConfig.effortMax" });
+  const effortMaxWarning = () =>
+    screen.queryByText("claudeConfig.effortMaxWarning");
+
+  it("reads only CLAUDE_CODE_EFFORT_LEVEL=max as checked", () => {
+    renderEditor(JSON.stringify({ env: { CLAUDE_CODE_EFFORT_LEVEL: "high" } }));
+
+    expect(effortMaxCheckbox()).not.toBeChecked();
+    expect(effortMaxWarning()).not.toBeInTheDocument();
+  });
+
+  it("writes the env key and shows the warning when checked", () => {
+    const onChange = renderEditor(
+      JSON.stringify({ env: { ANTHROPIC_BASE_URL: "https://gw.example" } }),
+    );
+
+    fireEvent.click(effortMaxCheckbox());
+
+    expect(JSON.parse(onChange.mock.calls[0][0])).toEqual({
+      env: {
+        ANTHROPIC_BASE_URL: "https://gw.example",
+        CLAUDE_CODE_EFFORT_LEVEL: "max",
+      },
+    });
+    expect(effortMaxWarning()).toBeInTheDocument();
+  });
+
+  it("drops an emptied env and the warning when unchecked", () => {
+    const onChange = renderEditor(
+      JSON.stringify({ env: { CLAUDE_CODE_EFFORT_LEVEL: "max" } }),
+    );
+
+    fireEvent.click(effortMaxCheckbox());
+
+    expect(JSON.parse(onChange.mock.calls[0][0])).toEqual({});
+    expect(effortMaxWarning()).not.toBeInTheDocument();
+  });
+});
+
 describe("CommonConfigEditor quick toggle help", () => {
   it("gives every toggle a help button that does not toggle it", () => {
     const onChange = renderEditor("{}");
@@ -148,6 +189,7 @@ describe("CommonConfigEditor quick toggle help", () => {
       "hideAttribution",
       "disableAutoUpgrade",
       "disableAutoModeServer",
+      "effortMax",
     ]) {
       const help = screen.getByRole("button", { name: `claudeConfig.${key}` });
       expect(help).toHaveAccessibleDescription(`claudeConfig.${key}Help`);
