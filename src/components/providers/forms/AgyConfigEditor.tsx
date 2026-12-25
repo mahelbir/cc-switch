@@ -1,7 +1,7 @@
-import { useTranslation } from "react-i18next";
 import JsonEditor from "@/components/JsonEditor";
 import { HelpTip } from "@/components/ui/help-tip";
 import { useDarkMode } from "@/hooks/useDarkMode";
+import { useIsolatedTranslation } from "@/hooks/useSettingsIsolation";
 
 interface AgyConfigEditorProps {
   value: string;
@@ -18,7 +18,7 @@ export function AgyConfigEditor({
   onChange,
   error,
 }: AgyConfigEditorProps) {
-  const { t } = useTranslation();
+  const { t } = useIsolatedTranslation("agy");
   const isDarkMode = useDarkMode();
 
   return (

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslation } from "react-i18next";
+import { useIsolatedTranslation } from "@/hooks/useSettingsIsolation";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -113,7 +113,7 @@ export function GrokBuildProviderForm({
   onManageAuthAccounts,
   onAccountLoginChange,
 }: GrokBuildProviderFormProps) {
-  const { t } = useTranslation();
+  const { t } = useIsolatedTranslation("grokbuild");
   const isDarkMode = useDarkMode();
   const initialConfigText =
     typeof initialData?.settingsConfig?.config === "string"

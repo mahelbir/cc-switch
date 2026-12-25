@@ -8,6 +8,7 @@
 
 pub mod engine;
 pub mod floor;
+pub mod isolation;
 pub mod patch;
 pub mod project;
 pub mod residue;

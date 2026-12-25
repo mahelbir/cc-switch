@@ -22,8 +22,9 @@ use crate::app_config::AppType;
 use crate::codex_config::get_codex_config_path;
 use crate::database::Database;
 use crate::error::AppError;
-use crate::live::engine::{read_current, LiveFile};
+use crate::live::engine::LiveFile;
 use crate::live::floor;
+use crate::live::isolation::read_current;
 use crate::live::patch::toml::parse;
 use crate::live::project::codex::{
     is_keyless_fallback, model_field_paths, official_websocket_preference, CodexProjection, Route,
