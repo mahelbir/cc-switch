@@ -118,6 +118,9 @@
     "disableAutoUpgradeHelp": "Keeps Claude Code on its current version instead of updating automatically; run claude update yourself when needed. Global.",
     "disableAutoModeServer": "Disable Auto Mode Server Checks",
     "disableAutoModeServerHelp": "Gateways can't run the server-side check, so auto mode pauses once per session with a \"not eligible\" notice, then falls back to the local check after you press Enter. Checked, it uses the local check right away without waiting for Enter. Claude Code's local check ends by February 16, 2027; after that, this option has no effect. Leave it unchecked on official endpoints.",
+    "effortMax": "Always Use Max Effort",
+    "effortMaxHelp": "Runs every Claude Code session at max, its deepest thinking level. Global: applies to every provider.",
+    "effortMaxWarning": "With this on, every session runs at max effort and uses more tokens, and /effort has no effect. For a single session, leave it off and run /effort max.",
     "keyFieldsHint": "Endpoint, key, models, context window and compatibility switches follow the provider; everything else is a global Claude Code setting and applies to every provider once saved.",
     "inactiveFieldsHint": "Saved in this provider by an older version; switching no longer applies them. Click one to add it above; after saving it applies to every provider.",
     "addToGlobalSettings": "Add to global settings"

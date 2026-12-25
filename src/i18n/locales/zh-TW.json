@@ -118,6 +118,9 @@
     "disableAutoUpgradeHelp": "Claude Code 維持目前版本，不再自動更新，需要時手動執行 claude update。全域設定。",
     "disableAutoModeServer": "停用 auto mode 伺服器端檢查",
     "disableAutoModeServerHelp": "閘道不支援伺服器端檢查，auto mode 每個工作階段會先停下提示一次「不符合條件」，按 Enter 後改用本機檢查。勾選後直接用本機檢查，不用再按 Enter。Claude Code 的本機檢查將在 2027 年 2 月 16 日前停用，之後此項不再起作用。官方端點不要勾選。",
+    "effortMax": "一律使用最大強度思考",
+    "effortMaxHelp": "所有 Claude Code 工作階段都用最高的思考強度 max。全域設定，對所有供應商生效。",
+    "effortMaxWarning": "勾選後，所有工作階段都以 max 強度執行，消耗更多 Token，/effort 不再起作用。只想在單一工作階段使用時不要勾選，在工作階段裡執行 /effort max。",
     "keyFieldsHint": "位址、Key、模型、上下文視窗和相容開關隨供應商切換；其餘欄位是 Claude Code 全域設定，儲存後對所有供應商生效。",
     "inactiveFieldsHint": "這些是舊版存進卡裡的設定，現在切換不會寫出去。點一下加入上方，儲存後對所有供應商生效。",
     "addToGlobalSettings": "加入全域設定"

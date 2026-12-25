@@ -118,6 +118,9 @@
     "disableAutoUpgradeHelp": "Keeps Claude Code on its current version instead of updating automatically; Gerektiğinde Claude Update'i kendiniz çalıştırın. Küresel.",
     "disableAutoModeServer": "Otomatik Mod Sunucu Kontrollerini Devre Dışı Bırak",
     "disableAutoModeServerHelp": "Ağ geçitleri sunucu tarafındaki kontrolü çalıştıramaz. Bu nedenle otomatik mod, her oturumda bir kez “not eligible” bildirimiyle duraklar ve Enter’a bastığınızda yerel kontrole geçer. İşaretlendiğinde Enter’a basmanız gerekmeden doğrudan yerel kontrolü kullanır. Claude Code’un yerel kontrolü en geç 16 Şubat 2027’de sona erecek; bu tarihten sonra bu seçeneğin etkisi olmaz. Resmî uç noktalarda bu seçeneği işaretlemeyin.",
+    "effortMax": "Her Zaman Max Effort Kullan",
+    "effortMaxHelp": "Tüm Claude Code oturumlarını en derin düşünme seviyesi olan max ile çalıştırır. Global: Her sağlayıcı için geçerlidir.",
+    "effortMaxWarning": "Bu açıkken her oturum max effort ile çalışıp daha çok token harcar, /effort komutu da işe yaramaz. Tek bir oturumda kullanmak için bunu kapalı bırakıp /effort max komutunu çalıştırın.",
     "keyFieldsHint": "Uç nokta, anahtar, modeller, bağlam penceresi ve uyumluluk anahtarları sağlayıcıyı takip eder; geri kalan her şey genel bir Claude Code ayarıdır ve kaydedildiğinde her sağlayıcı için geçerlidir.",
     "inactiveFieldsHint": "Bu sağlayıcıya daha eski bir sürümle kaydedilmiş; geçiş artık bunları uygulamamaktadır. Yukarıya eklemek için birini tıklayın; kaydettikten sonra her sağlayıcı için geçerlidir.",
     "addToGlobalSettings": "Genel ayarlara ekle"
