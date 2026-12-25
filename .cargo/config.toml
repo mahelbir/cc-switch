@@ -1,0 +1,5 @@
+[profile.dev.build-override]
+strip = "none"
+
+[profile.release.build-override]
+strip = "none"
