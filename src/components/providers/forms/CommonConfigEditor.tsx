@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useIsolatedTranslation } from "@/hooks/useSettingsIsolation";
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { Label } from "@/components/ui/label";
 import { HelpTip } from "@/components/ui/help-tip";
@@ -49,7 +49,7 @@ export function CommonConfigEditor({
   onChange,
   inactiveFields = [],
 }: CommonConfigEditorProps) {
-  const { t } = useTranslation();
+  const { t } = useIsolatedTranslation("claude");
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {

@@ -426,6 +426,7 @@ pub(crate) fn release_hidden_current(
         return Ok(false);
     }
     use crate::mode::{current, operation, state as mode};
+    operation::settle(db, app.as_str())?;
     let Some(direct) = current::provider_for(db, app, current::Purpose::Direct)? else {
         return Ok(false);
     };
@@ -443,12 +444,10 @@ pub(crate) fn release_hidden_current(
         return Ok(false);
     }
     let native = native_login_card(db, app, &mut providers)?;
-    let store = crate::live::engine::DeviceStore::for_device();
-    operation::commit_target(
-        db,
-        &store,
-        app.as_str(),
-        &mode::PendingTarget::pointer(Some(native.id.clone())),
+    operation::AppWrite::begin(db, app.as_str())?.run(
+        mode::op::SWITCH,
+        &[],
+        mode::PendingTarget::pointer(Some(native.id.clone())),
     )?;
     log::info!(
         "[OfficialAccountCards] {app} 当前卡 {direct} 绑定的账号已不在本机，改指向 {}",
@@ -522,12 +521,10 @@ pub(crate) fn reconcile_agy_official_current(
     if direct_id.as_deref() == Some(target.id.as_str()) {
         return Ok(false);
     }
-    let store = crate::live::engine::DeviceStore::for_device();
-    crate::mode::operation::commit_target(
-        db,
-        &store,
-        app.as_str(),
-        &crate::mode::state::PendingTarget::pointer(Some(target.id.clone())),
+    crate::mode::operation::AppWrite::begin(db, app.as_str())?.run(
+        crate::mode::state::op::SWITCH,
+        &[],
+        crate::mode::state::PendingTarget::pointer(Some(target.id.clone())),
     )?;
     log::info!(
         "[OfficialAccountCards] Antigravity 直连指针对齐到当前登录账号卡 {}",

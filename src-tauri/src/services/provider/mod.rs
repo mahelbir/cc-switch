@@ -30,6 +30,7 @@ mod opencode_tests;
 mod pi;
 mod pi_family;
 pub(crate) mod qoder;
+pub(crate) mod settings_isolation;
 mod usage;
 
 use indexmap::IndexMap;
@@ -6743,6 +6744,7 @@ impl ProviderService {
         provider_id: Option<&str>,
         meta: Option<&ProviderMeta>,
     ) -> Result<EditorView, AppError> {
+        let _own_files = settings_isolation::enter_view(state, &app_type, provider_id)?;
         match app_type {
             AppType::Claude => claude_editor::view(state, settings_config),
             AppType::Codex => {
@@ -6821,7 +6823,8 @@ impl ProviderService {
         add_to_live: bool,
         editor: Option<EditorSave>,
     ) -> Result<ProviderMutationResult, AppError> {
-        match (app_type, editor) {
+        let own_files = settings_isolation::enter_save(state, &app_type, &provider.id)?;
+        let outcome = match (app_type, editor) {
             (AppType::Claude, Some(editor)) => {
                 Self::add_claude_from_editor(state, provider, editor)
             }
@@ -6838,7 +6841,8 @@ impl ProviderService {
                 )
             }
             (app_type, _) => Self::add_with_outcome(state, app_type, provider, add_to_live),
-        }
+        }?;
+        Ok(own_files.finish(outcome))
     }
 
     /// 从编辑器保存供应商。Claude Code、Codex、Gemini CLI、Grok Build 按关键字段拆开保存
@@ -6861,7 +6865,8 @@ impl ProviderService {
         provider: Provider,
         editor: Option<EditorSave>,
     ) -> Result<ProviderMutationResult, AppError> {
-        match (app_type, editor) {
+        let own_files = settings_isolation::enter_save(state, &app_type, &provider.id)?;
+        let outcome = match (app_type, editor) {
             (AppType::Claude, Some(editor))
                 if original_id.is_none_or(|original| original == provider.id) =>
             {
@@ -6884,7 +6889,8 @@ impl ProviderService {
                 )
             }
             (app_type, _) => Self::update_with_outcome(state, app_type, original_id, provider),
-        }
+        }?;
+        Ok(own_files.finish(outcome))
     }
 
     /// 从编辑器新增或保存 Codex 供应商：关键字段、独有字段存回行，其余改动作为全局设置
@@ -7840,6 +7846,7 @@ impl ProviderService {
         }
 
         state.db.delete_provider(&app_type, id)?;
+        settings_isolation::forget(&app_type, id);
         Ok(ProviderMutationResult {
             client_config_changed: was_stack_member,
         })

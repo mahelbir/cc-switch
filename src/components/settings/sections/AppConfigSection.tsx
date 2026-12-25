@@ -18,6 +18,7 @@ import { qoderEdition } from "@/config/qoder";
 import { workbuddyEdition } from "@/config/workbuddy";
 import { CodexAuthSettings } from "@/components/settings/CodexAuthSettings";
 import { CopilotVscodeSettings } from "@/components/settings/CopilotVscodeSettings";
+import { SettingsIsolationSwitch } from "@/components/settings/SettingsIsolationSwitch";
 import { APP_DISPLAY_NAME, AppGlyph } from "@/components/shell/AppGlyph";
 import {
   SettingsBlock,
@@ -192,6 +193,7 @@ export function AppConfigSection({
                 onAutoSave={onAutoSave}
               />
             )}
+            <SettingsIsolationSwitch app={app} />
             {directoryRow(app)}
           </SettingsCard>
         </SettingsBlock>

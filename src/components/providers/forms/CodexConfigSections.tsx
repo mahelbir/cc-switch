@@ -7,6 +7,7 @@ import React, {
 } from "react";
 import { useTranslation } from "react-i18next";
 import JsonEditor from "@/components/JsonEditor";
+import { useIsolatedTranslation } from "@/hooks/useSettingsIsolation";
 import type { ProviderEditorInactiveField } from "@/lib/api/providers";
 import { InactiveFieldsPanel } from "./InactiveFieldsPanel";
 import {
@@ -120,7 +121,7 @@ export const CodexConfigSection: React.FC<CodexConfigSectionProps> = ({
   isProxyTakeover = false,
   inactiveFields = [],
 }) => {
-  const { t } = useTranslation();
+  const { t } = useIsolatedTranslation("codex");
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {

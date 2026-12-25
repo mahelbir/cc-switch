@@ -374,9 +374,18 @@ impl<'a> AppWrite<'a> {
         changes: &[FileChange<'_>],
         target: PendingTarget,
     ) -> Result<OperationReport, AppError> {
+        let isolated = crate::services::provider::settings_isolation::isolate(
+            self.db,
+            &self.store,
+            self.guard.app(),
+            changes,
+            &target,
+        )?;
+        let changes = &isolated.file_changes();
         run(&self.store, &self.guard, op, changes, target, &|target| {
             self.commit(target)
         })
+        .map_err(|error| isolated.name_own_files(error))
     }
 }
 

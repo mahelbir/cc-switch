@@ -14,7 +14,8 @@ use toml_edit::DocumentMut;
 
 use crate::database::Database;
 use crate::error::AppError;
-use crate::live::engine::{read_current, DeviceStore};
+use crate::live::engine::DeviceStore;
+use crate::live::isolation::read_current;
 use crate::live::patch::toml::parse;
 use crate::live::project::claude::PROXY_TOKEN_PLACEHOLDER;
 use crate::live::project::grok::{GrokConfigPatch, GrokProjection};

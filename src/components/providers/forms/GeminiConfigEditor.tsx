@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { useTranslation } from "react-i18next";
+import { useIsolatedTranslation } from "@/hooks/useSettingsIsolation";
 import { GeminiEnvSection, GeminiConfigSection } from "./GeminiConfigSections";
 import type { ProviderEditorInactiveField } from "@/lib/api/providers";
 import { InactiveFieldsPanel } from "./InactiveFieldsPanel";
@@ -66,7 +66,7 @@ const GeminiConfigEditor: React.FC<GeminiConfigEditorProps> = ({
   configError,
   inactiveFields = [],
 }) => {
-  const { t } = useTranslation();
+  const { t } = useIsolatedTranslation("gemini");
 
   // 已经加进上方编辑器（值相同）的不再列出。
   const pendingInactiveFields = useMemo(() => {
